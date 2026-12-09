@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import "./CookieBanner.css";
+import { GlobalContext } from "../../App";
 
 const DENIED = {
   analytics_storage: "denied",
@@ -9,36 +10,37 @@ const DENIED = {
 };
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  const { cookieBannerVisible, setCookieBannerVisible } =
+    useContext(GlobalContext);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const saved = window.getSavedSiteConsent?.();
 
-    setVisible(!saved);
+    setCookieBannerVisible(!saved);
     setReady(true);
   }, []);
 
   function saveConsent(consent) {
     window.setSiteConsent(consent);
-    setVisible(false);
+    setCookieBannerVisible(false);
   }
 
   if (!ready) return null;
 
   return (
     <>
-      {!visible && (
+      {/* {!cookieBannerVisible && (
         <button
           className="cookie-settings"
           type="button"
-          onClick={() => setVisible(true)}
+          onClick={() => setCookieBannerVisible(true)}
         >
           Cookie settings
         </button>
-      )}
+      )} */}
 
-      {visible && (
+      {cookieBannerVisible && (
         <section
           className="cookie-banner"
           role="dialog"

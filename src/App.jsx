@@ -6,6 +6,7 @@ import { BrowserRouter, useNavigate } from "react-router-dom";
 import CookieBanner from "./components/cookieBanner/CookieBanner";
 import Snowfall from "react-snowfall";
 import DialogBox from "./components/DialogBox";
+import Footer from "./components/Footer";
 
 export const GlobalContext = createContext();
 
@@ -24,7 +25,7 @@ function App() {
   localStorage.setItem("gaClientId", clientId || "");
 
   const [gaClientId, setGaClientId] = useState(clientId || "demo-client-id");
-
+  const [cookieBannerVisible, setCookieBannerVisible] = useState(false);
   useEffect(() => {
     localStorage.setItem(
       "products",
@@ -71,8 +72,8 @@ function App() {
 
   return (
     <BrowserRouter>
-      <GlobalContext.Provider value={{ gaClientId, setGaClientId }}>
-       {!startWinter && (
+      <GlobalContext.Provider value={{ gaClientId, setGaClientId, cookieBannerVisible, setCookieBannerVisible }}>
+        {/* {!startWinter && (
           <DialogBox
             heading="Winter Is Coming...?"
             content="When the snows fall, the white winds blow,the lone wolfdies but the pack servives..." // make a great coat on game of thorens
@@ -81,7 +82,7 @@ function App() {
             actionTrueText="Ready"
             actionFalseText="Back off"
           />
-        )}
+        )} */}
         {startWinter && (
           <Snowfall
             color="lightgray"
@@ -98,6 +99,7 @@ function App() {
         <Allroutes />
         <GPTButton />
         <CookieBanner />
+        <Footer />
       </GlobalContext.Provider>
     </BrowserRouter>
   );

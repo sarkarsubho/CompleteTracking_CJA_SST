@@ -14,6 +14,9 @@ import {
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const [isLoggedIn, setIsLoggedIn] = useState(() => {
+    return localStorage.getItem("userToken") ? true : false;
+  });
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("theme") || "light";
   });
@@ -152,18 +155,29 @@ const Navbar = () => {
           </span>
         </button>
         <div className="flex items-center justify-center space-x-3">
-          <div
-            className="w-8 h-8 rounded-full bg-cyan-500/20 border border-slate-700 dark:border-cyan-500/40 flex items-center justify-center text-slate-700 dark:text-cyan-300 font-medium text-sm cursor-pointer"
-            onClick={() => setShowProfile(!showProfile)}
-          >
-            {/* {userName.charAt(0)} */}
-            SS
-          </div>
+          {!isLoggedIn ? (
+            <button
+              onClick={() => navigate("/login")}
+              className="bg-indigo-500 hover:bg-indigo-600 cursor-pointer text-white p-1 px-4 rounded-md transition-colors duration-200"
+            >
+              Login
+            </button>
+          ) : (
+            <div
+              className="w-8 h-8 rounded-full bg-cyan-500/20 border border-slate-700 dark:border-cyan-500/40 flex items-center justify-center text-slate-700 dark:text-cyan-300 font-medium text-sm cursor-pointer"
+              onClick={() => setShowProfile(!showProfile)}
+            >
+              {/* {userName.charAt(0)} */}
+              SS
+            </div>
+          )}
+          {/* Profile Dropdown */}
+
           <div
             className={`fixed top-11 right-3 flex flex-col transition-transform duration-500 ease-in-out ${
               showProfile
-                ? "-translate-y-15 translate-x-15 scale-0"
-                : "translate-y-2 translate-x-1 scale-100"
+                ? "translate-y-2 translate-x-1 scale-100"
+                : "-translate-y-15 translate-x-15 scale-0"
             }`}
           >
             <div className="bg-slate-300 p-2 w-2 rotate-45 self-end mr-7 -mb-3"></div>
@@ -185,6 +199,7 @@ const Navbar = () => {
               </button>
             </div>
           </div>
+
           {/* <button
             onClick={handleLogout}
             className="bg-red-500 hover:bg-red-600 cursor-pointer text-white p-3 px-4 rounded-md transition-colors duration-200"

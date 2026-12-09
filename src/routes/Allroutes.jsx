@@ -9,12 +9,14 @@ import { Route, Routes } from "react-router-dom";
 import ReportDashboard from "../pages/Report-Dashboard";
 import MultimediaTracking from "../pages/MultimediaTracking";
 import ProductsDetails from "../components/ProductsDetails";
+import Login from "../pages/Login";
 
 const Allroutes = () => {
   return (
     <div>
       <Routes>
         <Route path="/" element={<Home />}></Route>
+        <Route path="/login" element={<Login />}></Route>
         <Route path="/cja" element={<CJA />}></Route>
         <Route path="/sst" element={<SST />}></Route>
         <Route path="/askGPT" element={<AskGPT />}></Route>
